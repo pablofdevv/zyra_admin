@@ -1,0 +1,281 @@
+/* =============================================================================
+   Quick Menu — MENÚ RÁPIDO look (dark / Luxu-Zyra style)
+   Scoped under .menu-size so the main admin panel is untouched.
+   ============================================================================= */
+
+.menu-size.svelte-tfogxt,
+.menu-size.za-quickmenu,
+.menu-size {
+  --qm-bg: #050505;
+  --qm-panel: #0c0c0c;
+  --qm-row: #121212;
+  --qm-row-border: #2a2a2a;
+  --qm-text: #f5f5f5;
+  --qm-muted: #9a9a9a;
+  --qm-active: #ffffff;
+  width: 26rem !important;
+  height: auto !important;
+  max-height: min(50rem, 86vh) !important;
+  background: var(--qm-bg) !important;
+  border: 1px solid #1f1f1f !important;
+  border-radius: 0.65rem !important;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.55) !important;
+  color: var(--qm-text) !important;
+  font-family: 'Evogria Italic', 'Evogria', sans-serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  overflow: hidden !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure the floating wrapper accepts clicks when visible */
+.absolute.svelte-tfogxt.menu-show,
+.menu-show.svelte-tfogxt,
+.menu-show .menu-size,
+.menu-size.menu-show {
+  pointer-events: auto !important;
+}
+
+.menu-size button,
+.menu-size [role="tab"],
+.menu-size [role="button"],
+.menu-size .m-2,
+.menu-size [id^="zyra-quick-action-"] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.menu-size *,
+.menu-size *::before,
+.menu-size *::after {
+  font-style: italic !important;
+  font-weight: 700 !important;
+}
+
+/* Header */
+.menu-size > header,
+.menu-size header {
+  background: transparent !important;
+  border-bottom: 1px solid #1c1c1c !important;
+  padding: 0.65rem 0.75rem !important;
+  grid-template-columns: 1fr auto auto !important;
+}
+
+.menu-size header h1,
+.menu-size .za-qm-title {
+  text-align: left !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--qm-text) !important;
+  justify-self: start !important;
+}
+
+.menu-size header .menu-draggable,
+.menu-size header button {
+  color: #7a7a7a !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.menu-size header .menu-draggable:hover {
+  color: #d4d4d4 !important;
+}
+
+/* Tabs — Principal active = white pill */
+.menu-size .za-qm-tabs,
+.menu-size .grid-cols-4 {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #1c1c1c !important;
+  padding: 0.45rem 0.55rem !important;
+  gap: 0.35rem !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  grid-template-columns: none !important;
+}
+
+.menu-size .grid-cols-4 > *,
+.menu-size .za-qm-tabs > * {
+  flex: 0 0 auto !important;
+}
+
+.menu-size .grid-cols-4 button,
+.menu-size .grid-cols-4 [role="tab"],
+.menu-size .za-qm-tabs button,
+.menu-size .za-qm-tabs [role="tab"] {
+  background: transparent !important;
+  color: #8b8b8b !important;
+  border: 0 !important;
+  border-radius: 0.35rem !important;
+  padding: 0.28rem 0.55rem !important;
+  font-size: 0.72rem !important;
+  box-shadow: none !important;
+  transform: none !important;
+  text-transform: capitalize !important;
+}
+
+.menu-size .grid-cols-4 button[data-state="active"],
+.menu-size .grid-cols-4 [data-state="active"],
+.menu-size .grid-cols-4 [aria-selected="true"],
+.menu-size .za-qm-tabs button[data-state="active"],
+.menu-size .za-qm-tabs [data-state="active"],
+.menu-size .za-qm-tabs [aria-selected="true"] {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+}
+
+/* Scroll body */
+.menu-size .overflow-hidden.size-full,
+.menu-size [class*="overflow"] {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+/* Action / toggle rows */
+.menu-size .m-2,
+.menu-size [id^="zyra-quick-action-"],
+.menu-size .za-qm-row {
+  margin: 0.35rem 0.55rem !important;
+  background: var(--qm-row) !important;
+  border: 1px solid var(--qm-row-border) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.menu-size .m-2:hover,
+.menu-size [id^="zyra-quick-action-"]:hover,
+.menu-size .za-qm-row:hover {
+  border-color: #3a3a3a !important;
+  box-shadow: none !important;
+}
+
+.menu-size .m-2.border-primary,
+.menu-size [id^="zyra-quick-action-"].border-primary,
+.menu-size .za-qm-row.border-primary {
+  border-color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px #ffffff !important;
+}
+
+.menu-size .m-2 > button,
+.menu-size [id^="zyra-quick-action-"] > button,
+.menu-size .za-qm-row > button,
+.menu-size button.flex.w-full.items-center.justify-between.p-2 {
+  background: transparent !important;
+  padding: 0.55rem 0.65rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: var(--qm-text) !important;
+}
+
+.menu-size button.flex.w-full.items-center.justify-between.p-2:hover {
+  background: rgb(255 255 255 / 0.03) !important;
+  transform: none !important;
+}
+
+/* Label + value */
+.menu-size .m-2 p,
+.menu-size [id^="zyra-quick-action-"] p,
+.menu-size .za-qm-row p,
+.menu-size .m-2 h3,
+.menu-size [id^="zyra-quick-action-"] h3 {
+  font-size: 0.82rem !important;
+  line-height: 1.2 !important;
+}
+
+.menu-size .m-2 p:first-child,
+.menu-size [id^="zyra-quick-action-"] p:first-child,
+.menu-size .za-qm-row p:first-child {
+  color: var(--qm-text) !important;
+}
+
+.menu-size .m-2 .text-muted-foreground,
+.menu-size [id^="zyra-quick-action-"] .text-muted-foreground,
+.menu-size .za-qm-row .text-muted-foreground {
+  color: var(--qm-muted) !important;
+}
+
+/* Icons keep their inline color */
+.menu-size .m-2 svg.mr-2,
+.menu-size [id^="zyra-quick-action-"] svg.size-4,
+.menu-size .za-qm-row svg.size-4 {
+  width: 1rem !important;
+  height: 1rem !important;
+  flex-shrink: 0;
+  filter: none !important;
+}
+
+/* Option chevron control look */
+.menu-size .m-2 > button > div:last-child,
+.menu-size [id^="zyra-quick-action-"] > button > div:last-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 2.1rem;
+  height: 1.55rem;
+  padding: 0 0.25rem;
+  border-radius: 0.35rem;
+  background: #1a1a1a !important;
+  border: 1px solid #2e2e2e !important;
+}
+
+.menu-size .m-2 > button > div:last-child svg,
+.menu-size [id^="zyra-quick-action-"] > button > div:last-child svg {
+  color: #a3a3a3 !important;
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+}
+
+/* Toggle switch area */
+.menu-size .m-2 [role="switch"],
+.menu-size .m-2 button[data-state] {
+  transform: none !important;
+}
+
+/* Footer */
+.menu-size > .border-t,
+.menu-size .za-quickmenu > .border-t {
+  background: #080808 !important;
+  border-top: 1px solid #1c1c1c !important;
+  padding: 0.55rem 0.7rem !important;
+  color: var(--qm-muted) !important;
+  font-size: 0.72rem !important;
+}
+
+.menu-size kbd {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 2rem;
+  padding: 0.15rem 0.45rem !important;
+  margin-right: 0.35rem;
+  border-radius: 0.35rem !important;
+  border: 1px solid #2c2c2c !important;
+  background: #151515 !important;
+  color: #fff !important;
+  font-size: 0.68rem !important;
+  box-shadow: none !important;
+}
+
+.menu-size .za-qm-brand {
+  margin-left: auto;
+  color: #f0f0f0 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.menu-size > .border-t svg {
+  display: none !important;
+}
+
+/* Kill generic card glow inside quick menu */
+.menu-size .bg-card,
+.menu-size [data-slot="card"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}

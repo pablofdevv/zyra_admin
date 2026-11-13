@@ -1,0 +1,21 @@
+{
+  "fivemanage": {
+    "image": "<FIVEMANAGE_IMAGE_KEY>",
+    "video": "<FIVEMANAGE_VIDEO_KEY>",
+    "audio": "<FIVEMANAGE_AUDIO_KEY>"
+  },
+  "discord_bot": {
+    "enabled": false,
+    "client_id": "<DISCORD_CLIENT_ID>",
+    "token": "<DISCORD_BOT_TOKEN>",
+    "guild_id": "<DISCORD_GUILD_ID>"
+  },
+  "cloudflare_turn_keys": {
+    "__comment__": "Add your turn server id and api key here to generate servers automaticaly.",
+    "enabled": true,
+    "turn_token_id": "<CLOUDFLARE_TURN_TOKEN_ID>",
+    "api_token": "<CLOUDFLARE_TURN_API_TOKEN>"
+  },
+  "custom_ice_servers": [{ "urls": ["stun:stun.cloudflare.com:3478"] }],
+  "__ice_servers_comment__": "This is the list of ICE servers that will be used for the WebRTC connection. You can add your own servers here, but make sure to keep the default servers."
+}

@@ -1,0 +1,252 @@
+/* =============================================================================
+   Zyra Panel Header — premium top bar (Evogria, dark + orange accent)
+   ============================================================================= */
+
+#zyra-panel-header.za-header-ready {
+  position: relative;
+  z-index: 20;
+  font-family: 'Evogria', sans-serif !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+  background: linear-gradient(
+    165deg,
+    hsl(222 22% 11%) 0%,
+    hsl(220 18% 8%) 48%,
+    hsl(218 16% 6%) 100%
+  ) !important;
+  border-bottom: 1px solid hsl(var(--primary) / 0.35) !important;
+  box-shadow:
+    0 1px 0 hsl(var(--primary) / 0.12),
+    0 10px 28px hsl(0 0% 0% / 0.38) !important;
+}
+
+#zyra-panel-header.za-header-ready::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.85) 22%,
+    hsl(var(--primary)) 50%,
+    hsl(var(--primary) / 0.85) 78%,
+    transparent 100%
+  );
+  opacity: 0.9;
+}
+
+#zyra-panel-header.za-header-ready,
+#zyra-panel-header.za-header-ready * {
+  font-family: 'Evogria', sans-serif !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+}
+
+/* Top stats strip */
+#zyra-panel-header.za-header-ready > section.grid {
+  min-height: 2.15rem !important;
+  height: auto !important;
+  padding: 0.35rem 0.85rem 0.25rem !important;
+  background: linear-gradient(
+    90deg,
+    hsl(var(--primary) / 0.08) 0%,
+    transparent 35%,
+    transparent 65%,
+    hsl(var(--primary) / 0.06) 100%
+  ) !important;
+  border-bottom: 1px solid hsl(var(--border) / 0.45) !important;
+}
+
+#zyra-panel-header.za-header-ready > section.grid > * {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.68rem !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+#zyra-panel-header.za-header-ready > section.grid .text-primary,
+#zyra-panel-header.za-header-ready > section.grid [class*='text-primary'] {
+  color: hsl(var(--primary)) !important;
+  text-shadow: 0 0 18px hsl(var(--primary) / 0.35);
+}
+
+#zyra-panel-header.za-header-ready > section.grid .bg-green-500,
+#zyra-panel-header.za-header-ready > section.grid [class*='bg-green'] {
+  box-shadow: 0 0 0 2px hsl(142 76% 45% / 0.2), 0 0 10px hsl(142 76% 45% / 0.55) !important;
+}
+
+/* Main toolbar row */
+#zyra-panel-header.za-header-ready > div.flex.h-14,
+#zyra-panel-header.za-header-ready > div.flex.items-center {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  min-height: 3.65rem !important;
+  height: auto !important;
+  padding: 0.55rem 0.9rem 0.65rem !important;
+  gap: 0.65rem !important;
+  align-items: center !important;
+}
+
+/* Left column — announce only (search is centered separately) */
+#zyra-panel-header.za-header-ready > div.flex.h-14 > .flex.items-center.gap-2:first-child,
+#zyra-panel-header.za-header-ready > div.flex.items-center > .flex.items-center.gap-2:first-child {
+  grid-column: 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.55rem !important;
+  flex: none !important;
+  min-width: 0 !important;
+  z-index: 2;
+}
+
+/* Search — centered in toolbar, no overlap with announce */
+#zyra-panel-header.za-header-ready > div.flex.h-14 > .flex.items-center.gap-2:first-child > .relative,
+#zyra-panel-header.za-header-ready > div.flex.items-center > .flex.items-center.gap-2:first-child > .relative {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 3 !important;
+  width: min(20rem, 38vw) !important;
+  max-width: 20rem !important;
+  margin: 0 !important;
+}
+
+/* Right controls cluster */
+#zyra-panel-header.za-header-ready > div.flex.h-14 > .flex.w-full.items-center.justify-end,
+#zyra-panel-header.za-header-ready > div.flex.h-14 > *:last-child,
+#zyra-panel-header.za-header-ready > div.flex.items-center > *:last-child {
+  grid-column: 2;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.75rem !important;
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: 2;
+}
+
+/* Search */
+#zyra-panel-header.za-header-ready > div.flex.h-14 .relative > input,
+#zyra-panel-header.za-header-ready input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 2.15rem !important;
+  padding-left: 1rem !important;
+  padding-right: 4.25rem !important;
+  background: hsl(var(--background) / 0.72) !important;
+  border: 1px solid hsl(var(--border) / 0.7) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.04), 0 2px 10px hsl(0 0% 0% / 0.22) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+#zyra-panel-header.za-header-ready > div.flex.h-14 .relative > kbd {
+  right: 0.35rem !important;
+}
+
+#zyra-panel-header.za-header-ready input:focus {
+  border-color: hsl(var(--primary) / 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.05),
+    0 0 0 2px hsl(var(--primary) / 0.18),
+    0 4px 16px hsl(var(--primary) / 0.12) !important;
+  outline: none !important;
+}
+
+#zyra-panel-header.za-header-ready kbd,
+#zyra-panel-header.za-header-ready .kbd {
+  background: hsl(var(--muted) / 0.55) !important;
+  border: 1px solid hsl(var(--border) / 0.8) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  border-radius: 0.45rem !important;
+  padding: 0.12rem 0.4rem !important;
+  font-size: 0.62rem !important;
+}
+
+/* Announce — stays left, clear of centered search */
+#zyra-panel-header.za-header-ready button.bg-destructive,
+#zyra-panel-header.za-header-ready button.bg-primary,
+#zyra-panel-header.za-header-ready button[class*='destructive'],
+#zyra-panel-header.za-header-ready button[aria-label='Announce'],
+#zyra-panel-header.za-header-ready a.bg-destructive {
+  border-radius: 999px !important;
+  box-shadow: 0 4px 16px hsl(var(--destructive) / 0.35) !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#zyra-panel-header.za-header-ready label,
+#zyra-panel-header.za-header-ready [class*='opacity'],
+#zyra-panel-header.za-header-ready span.text-xs {
+  color: hsl(var(--muted-foreground)) !important;
+  white-space: nowrap;
+}
+
+#zyra-panel-header.za-header-ready input[type='range'] {
+  accent-color: hsl(var(--primary));
+  min-width: 5.5rem;
+}
+
+/* User block */
+#zyra-panel-header.za-header-ready img.rounded-full,
+#zyra-panel-header.za-header-ready .rounded-full.size-10,
+#zyra-panel-header.za-header-ready .size-10.rounded-full {
+  border: 2px solid hsl(var(--primary) / 0.55) !important;
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.12), 0 4px 14px hsl(0 0% 0% / 0.35) !important;
+}
+
+#zyra-panel-header.za-header-ready p.font-semibold,
+#zyra-panel-header.za-header-ready .font-semibold,
+#zyra-panel-header.za-header-ready button:has(img.rounded-full) p,
+#zyra-panel-header.za-header-ready button:has(.rounded-full) span {
+  color: hsl(var(--foreground)) !important;
+  letter-spacing: 0.02em;
+}
+
+/* Hide WEB PANEL — keep node in DOM for Svelte */
+#zyra-panel-header .za-hide-web-panel,
+#zyra-panel-header button.za-hide-web-panel,
+button.za-hide-web-panel[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  opacity: 0 !important;
+}
+
+@media (max-width: 1280px) {
+  #zyra-panel-header.za-header-ready > div.flex.h-14 > .flex.w-full.items-center.justify-end,
+  #zyra-panel-header.za-header-ready > div.flex.h-14 > *:last-child {
+    gap: 0.45rem;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #zyra-panel-header.za-header-ready > div.flex.h-14 > .flex.items-center.gap-2:first-child > .relative {
+    width: min(16rem, 34vw) !important;
+    max-width: 16rem !important;
+  }
+}

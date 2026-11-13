@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" class="zyra">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>zyra_admin</title>
+    <script>
+      // Reset invalid/corrupt theme keys that can prevent the UI from mounting
+      (function () {
+        try {
+          var allowed = {
+            zyra: 1, blue: 1, orange: 1, midnight: 1, yellow: 1, mandarin: 1,
+            elegance: 1, cute: 1, 'i-like-pink': 1, 'purple-stuff': 1,
+            'black-and-white': 1, creamy: 1,
+            emerald: 1, 'cyber-violet': 1, crimson: 1, 'gold-zyrary': 1,
+            'tokyo-night': 1, 'nordic-ice': 1, 'ocean-breeze': 1, forest: 1,
+            sunset: 1, lavender: 1, mocha: 1, 'neon-lime': 1, 'rose-gold': 1,
+            arctic: 1, wine: 1, slate: 1, 'coral-reef': 1, amethyst: 1
+          };
+          var theme = localStorage.getItem('theme');
+          if (theme && !allowed[theme]) localStorage.setItem('theme', 'zyra');
+        } catch (e) {}
+      })();
+
+      // Persist dark mode. getItem returns null (not undefined), so the app
+      // treated "never set" as light and wiped the preference on every open.
+      (function () {
+        try {
+          var d = localStorage.getItem('darkMode');
+          if (d === null) localStorage.setItem('darkMode', 'true');
+          if (localStorage.getItem('darkMode') === 'true')
+            document.documentElement.classList.add('dark');
+          else
+            document.documentElement.classList.remove('dark');
+        } catch (e) {}
+      })();
+
+      window.addEventListener('message', async (event) => {
+        const payload = event.data;
+
+        if (!payload || payload.action !== 'zyra_admin:discordInvite') {
+          return;
+        }
+
+        const text = payload.data?.text || 'discord.gg/6NCbAv2VNK';
+        const url = payload.data?.url || 'https://discord.gg/6NCbAv2VNK';
+
+        try {
+          await navigator.clipboard?.writeText?.(text);
+        } catch (error) {
+          const input = document.createElement('textarea');
+          input.value = text;
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.focus();
+          input.select();
+          document.execCommand('copy');
+          input.remove();
+        }
+
+        if (typeof window.invokeNative === 'function') {
+          window.invokeNative('openUrl', url);
+        } else {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      });
+    </script>
+    <script type="module" crossorigin src="./assets/index.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper.js">
+    <link rel="stylesheet" crossorigin href="./assets/index.css" />
+    <link rel="stylesheet" href="./assets/evogria-font.css" />
+    <link rel="stylesheet" crossorigin href="../config/themes.css" />
+    <link rel="stylesheet" href="./assets/glass-skin.css" />
+    <link rel="stylesheet" href="./assets/header-skin.css" />
+    <link rel="stylesheet" href="./assets/quickmenu-skin.css" />
+    <link rel="stylesheet" href="./assets/itshover-motion.css" />
+    <script defer src="./assets/itshover-icons.js"></script>
+    <script defer src="./assets/header-skin.js"></script>
+    <script defer src="./assets/itshover-motion.js"></script>
+    <script defer src="./assets/sidebar-categories.js"></script>
+    <script defer src="./assets/sidebar-settings.js"></script>
+    <script defer src="./assets/nav-click-bridge.js"></script>
+    <script defer src="./assets/players-click-bridge.js"></script>
+    <script defer src="./assets/quickmenu-skin.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

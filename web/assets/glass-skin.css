@@ -1,0 +1,824 @@
+/* =============================================================================
+   Zyra Dashboard Skin — organized / visual polish
+   Inspired by modern admin dashboards. Theme-token based. NUI-safe:
+   - no fullscreen overlays
+   - no backdrop-filter blur on the game
+   - no position overrides on #app children
+   ============================================================================= */
+
+:root {
+  --dash-radius-xl: 1.1rem;
+  --dash-radius: 0.85rem;
+  --dash-radius-sm: 0.65rem;
+  --dash-radius-xs: 0.45rem;
+  --dash-gap: 0.75rem;
+  --dash-border: hsl(var(--border) / 0.75);
+  --dash-panel: hsl(var(--card));
+  --dash-panel-2: hsl(var(--muted) / 0.55);
+  --dash-shadow: 0 10px 28px hsl(0 0% 0% / 0.32);
+  --dash-shadow-soft: 0 4px 14px hsl(0 0% 0% / 0.22);
+  --dash-glow: 0 0 0 1px hsl(var(--primary) / 0.22),
+               0 8px 24px hsl(var(--primary) / 0.12);
+}
+
+/* Kill blur that frosts the game outside the menu */
+*,
+*::before,
+*::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html,
+body {
+  background: transparent !important;
+}
+
+
+/* Wider main admin panel */
+.panel-size,
+.panel-size.svelte-jnx536 {
+  width: min(96rem, 94vw) !important;
+  max-width: 96rem !important;
+  height: min(54rem, 90vh) !important;
+}
+
+@media (min-width: 1920px) {
+  .panel-size,
+  .panel-size.svelte-jnx536 {
+    width: min(112rem, 94vw) !important;
+    max-width: 112rem !important;
+    height: min(62rem, 90vh) !important;
+  }
+}
+
+@media (min-width: 2560px) {
+  .panel-size,
+  .panel-size.svelte-jnx536 {
+    width: min(120rem, 92vw) !important;
+    max-width: 120rem !important;
+    height: min(66rem, 90vh) !important;
+  }
+}
+
+/* Panel shell — rounded frame (overflow clips children cleanly) */
+.panel-size,
+.panel-size.svelte-jnx536 {
+  border-radius: var(--dash-radius-xl) !important;
+  overflow: hidden !important;
+}
+
+.panel-size > .bg-background,
+.panel-size > .relative.h-full.w-full,
+.panel-size .rounded-lg.border,
+.panel-size .rounded-none.border,
+.panel-size > div > .bg-background,
+.panel-size > div > .relative.h-full.w-full {
+  border-radius: var(--dash-radius-xl) !important;
+  overflow: hidden !important;
+}
+
+.panel-size > .bg-background.rounded-none,
+.panel-size > .bg-background,
+.panel-size > .relative.h-full.w-full {
+  position: relative !important;
+}
+
+/* CEF: CSS transform on panel wrapper breaks sidebar hit-testing */
+.panel-size > div.bg-background,
+.panel-size > div.relative.h-full.w-full,
+.panel-size .motion-scale-in-70,
+.panel-size .motion-scale-out-70 {
+  transform: none !important;
+}
+
+/* Never inject fullscreen layers */
+body::before,
+body::after,
+#app::before,
+#app::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Panels / cards — clean dashboard tiles
+   -------------------------------------------------------------------------- */
+.bg-card,
+[data-slot="card"] {
+  background: var(--dash-panel) !important;
+  border: 1px solid var(--dash-border) !important;
+  border-radius: var(--dash-radius) !important;
+  box-shadow: var(--dash-shadow-soft);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bg-card:hover,
+[data-slot="card"]:hover {
+  border-color: hsl(var(--primary) / 0.4) !important;
+  box-shadow: var(--dash-glow);
+}
+
+.bg-muted,
+.bg-secondary {
+  background: var(--dash-panel-2) !important;
+  border-radius: var(--dash-radius-sm);
+}
+
+.bg-popover,
+[data-slot="popover"],
+[role="menu"],
+[role="listbox"] {
+  background: hsl(var(--popover)) !important;
+  border: 1px solid var(--dash-border) !important;
+  border-radius: var(--dash-radius) !important;
+  box-shadow: var(--dash-shadow);
+}
+
+.bg-background {
+  background-color: hsl(var(--background)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar — absolute over main; main uses ml-60 (not pl-60) for click safety
+   -------------------------------------------------------------------------- */
+aside {
+  background: hsl(var(--background)) !important;
+  border-right: 1px solid var(--dash-border) !important;
+  width: 15rem !important;
+  min-width: 15rem !important;
+  max-width: 15rem !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  z-index: 999 !important;
+  pointer-events: auto !important;
+}
+
+aside .za-brand-slot {
+  display: none !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+aside > div.grid.h-full {
+  /* Full height: nav fills middle, footer/profile pinned to bottom */
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  align-content: stretch !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  pointer-events: auto !important;
+}
+
+/* Grid children must shrink — otherwise nav list covers the footer */
+aside > div.grid.h-full > * {
+  min-height: 0 !important;
+}
+
+aside > div.grid.h-full > .mb-2.mt-1,
+aside > div.grid.h-full > .za-settings-footer {
+  min-height: auto !important;
+  flex-shrink: 0 !important;
+}
+
+aside .mb-2.flex.h-full.flex-grow.flex-col {
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  flex-grow: 1 !important;
+  flex-shrink: 1 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0.15rem !important;
+  padding-bottom: 0.15rem !important;
+  pointer-events: auto !important;
+}
+
+/* Pull settings footer tight under last nav item */
+aside > div.grid.h-full > .mb-2.mt-1,
+aside > div.grid.h-full > .za-settings-footer {
+  margin-top: 0 !important;
+  padding-top: 0.15rem !important;
+}
+
+aside > div.grid.h-full > hr,
+aside > div.grid.h-full > .border-t,
+aside > div.grid.h-full > div.h-px {
+  margin: 0 !important;
+}
+
+aside button,
+aside a,
+aside [data-nav],
+aside [data-nav-row] button,
+aside .group\/navitem {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.za-nav-cat {
+  pointer-events: none !important;
+}
+
+.za-nav-cat:first-child {
+  margin-top: 0.15rem !important;
+}
+
+/* Main offset via margin — must not extend under sidebar */
+.panel-size main,
+main.ml-60,
+main.pl-14,
+main.pl-60 {
+  margin-left: 15rem !important;
+  padding-left: 0 !important;
+  width: calc(100% - 15rem) !important;
+  max-width: calc(100% - 15rem) !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.panel-size > div {
+  position: relative !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Force nav + footer labels visible (override collapsed `hidden`) */
+aside .group\/navitem span.hidden,
+aside span.hidden.whitespace-nowrap,
+aside [data-nav] span.hidden,
+aside [data-nav-row] span.hidden,
+aside .mb-2.mt-1 span.hidden,
+aside .za-settings-footer span.hidden {
+  display: inline-block !important;
+  max-width: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  visibility: visible !important;
+}
+
+/* Theme trigger row always full width */
+aside .mb-2.mt-1 .w-9,
+aside [class*="w-9"][class*="items-stretch"] {
+  width: 100% !important;
+}
+
+aside button,
+aside a,
+nav button,
+nav a {
+  border-radius: var(--dash-radius-sm) !important;
+  margin-inline: 0.2rem;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+aside button:hover,
+aside a:hover,
+nav button:hover,
+nav a:hover {
+  background: hsl(var(--primary) / 0.1) !important;
+  color: hsl(var(--foreground));
+}
+
+aside button[data-state="active"],
+aside a[data-state="active"],
+aside [aria-current="page"],
+nav [data-state="active"],
+nav [aria-selected="true"] {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--primary) / 0.28) 0%,
+    hsl(var(--primary) / 0.08) 70%,
+    transparent 100%
+  ) !important;
+  color: hsl(var(--foreground)) !important;
+  box-shadow: inset 3px 0 0 hsl(var(--primary));
+}
+
+aside button[data-state="active"] svg,
+aside a[data-state="active"] svg,
+nav [data-state="active"] svg,
+nav [aria-selected="true"] svg {
+  color: hsl(var(--primary));
+  filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.55));
+}
+
+/* --------------------------------------------------------------------------
+   Header / search / controls
+   -------------------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select {
+  background: hsl(var(--muted) / 0.45) !important;
+  border: 1px solid var(--dash-border) !important;
+  border-radius: 999px !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+textarea {
+  background: hsl(var(--muted) / 0.45) !important;
+  border: 1px solid var(--dash-border) !important;
+  border-radius: var(--dash-radius-sm) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: hsl(var(--primary) / 0.65) !important;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.16);
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons — tidy action tiles
+   -------------------------------------------------------------------------- */
+button,
+[role="button"] {
+  border-radius: var(--dash-radius-sm) !important;
+  transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+button:hover,
+[role="button"]:hover {
+  transform: translateY(-1px);
+}
+
+button:active,
+[role="button"]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.bg-primary,
+button.bg-primary {
+  box-shadow: 0 6px 18px hsl(var(--primary) / 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   Tables — readable “Latest Players” style
+   -------------------------------------------------------------------------- */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+table thead th {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--dash-border);
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+table tbody td {
+  border-bottom: 1px solid hsl(var(--border) / 0.4);
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+table tbody tr:hover {
+  background: hsl(var(--primary) / 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   Badges / status chips
+   -------------------------------------------------------------------------- */
+.rounded-full {
+  border: 1px solid hsl(var(--border) / 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Map panel framing
+   -------------------------------------------------------------------------- */
+#zyra_map_container {
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius);
+  box-shadow: var(--dash-shadow-soft);
+  overflow: hidden;
+}
+
+#zyra_map_container,
+#zyra_map_container *,
+.leaflet-container,
+.leaflet-pane,
+.monaco-editor,
+.monaco-editor * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Typography hierarchy
+   -------------------------------------------------------------------------- */
+h1, h2, h3,
+[class*="card-title"],
+[data-slot="card-title"] {
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.text-muted-foreground,
+label {
+  letter-spacing: 0.01em;
+}
+
+/* Separators */
+hr,
+[data-orientation="horizontal"] {
+  border-color: hsl(var(--border) / 0.5) !important;
+}
+
+/* Scrollbars — thin dashboard style */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar category headers
+   -------------------------------------------------------------------------- */
+.za-nav-cat {
+  margin: 0.85rem 0.55rem 0.35rem;
+  padding: 0 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground) / 0.85);
+  user-select: none;
+  pointer-events: none;
+}
+
+.za-nav-cat:first-child {
+  margin-top: 0.15rem !important;
+}
+
+aside [data-nav-row],
+aside [data-nav] {
+  margin-inline: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Settings footer (compact) — Temas / Modo Oscuro / Ajustes / Salir + perfil
+   -------------------------------------------------------------------------- */
+.za-settings-footer {
+  gap: 0 !important;
+  padding: 0.2rem 0.2rem 0.35rem !important;
+  border-top: 1px solid hsl(var(--border) / 0.55);
+  margin-top: 0 !important;
+  flex-shrink: 0 !important;
+  min-height: auto !important;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+}
+
+/* Footer block always full width */
+aside > .grid.h-full > .mb-2.mt-1,
+aside .mb-2.mt-1.flex.flex-col,
+aside .za-settings-footer {
+  width: 100% !important;
+  max-height: none !important;
+}
+
+.za-settings-footer > .za-nav-cat[data-cat="settings"] {
+  display: none !important;
+}
+
+.za-settings-footer [data-za-foot] {
+  margin-inline: 0.1rem !important;
+  margin-block: 0 !important;
+}
+
+.za-settings-footer [data-za-foot] > div,
+.za-settings-footer [data-za-foot].mt-2,
+.za-settings-footer > .mt-2 {
+  margin-top: 0.15rem !important;
+}
+
+.za-settings-footer button,
+.za-settings-footer [data-za-foot] button {
+  min-height: 0 !important;
+  padding-block: 0.15rem !important;
+  transform: none !important;
+}
+
+.za-settings-footer button:hover,
+.za-settings-footer [data-za-foot] button:hover {
+  transform: none !important;
+}
+
+.za-settings-footer .h-8,
+.za-settings-footer span.flex.h-8.w-8 {
+  height: 1.35rem !important;
+  width: 1.35rem !important;
+}
+
+.za-settings-footer svg {
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+}
+
+.za-settings-footer span.ml-1,
+.za-settings-footer [data-za-foot] span.whitespace-nowrap {
+  font-size: 0.78rem !important;
+  margin-left: 0.3rem !important;
+}
+
+.za-settings-footer [data-za-foot="exit"] span,
+.za-settings-footer [data-za-foot="exit"] svg,
+.za-settings-footer [data-za-foot="exit"] {
+  color: hsl(0 84% 60%) !important;
+}
+
+.za-user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.35rem 0.35rem 0.1rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid hsl(var(--border) / 0.7);
+  border-radius: var(--dash-radius-sm);
+  background: hsl(var(--muted) / 0.35);
+}
+
+.za-user-avatar {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: hsl(var(--foreground) / 0.85);
+  background: hsl(var(--muted) / 0.65);
+  border: 1px solid hsl(var(--border) / 0.55);
+  animation: none !important;
+  transition: none !important;
+}
+
+.za-user-icon-svg {
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+  display: block;
+  animation: none !important;
+  transition: none !important;
+}
+
+.za-user-avatar .user-avatar,
+.za-user-card svg,
+.za-user-card g {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+.za-user-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.za-user-top {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.za-user-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.za-user-badge {
+  flex-shrink: 0;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.08rem 0.3rem;
+  border-radius: 999px;
+  color: #fff;
+  background: hsl(var(--primary));
+}
+
+.za-user-status {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.6rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.za-user-dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgb(34 197 94 / 0.18);
+}
+
+.za-collapse-btn {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:hover,
+  [role="button"]:hover {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Global rounded corners — panels, cards, controls inside admin UI
+   -------------------------------------------------------------------------- */
+.panel-size .rounded-none:not(.panel-size):not(.bg-background) {
+  border-radius: var(--dash-radius) !important;
+}
+
+.panel-size main .border,
+.panel-size header.border-b,
+.panel-size [data-slot="card"],
+.panel-size .bg-card,
+.panel-size .rounded-lg,
+.panel-size .rounded-md,
+.panel-size .rounded-sm {
+  border-radius: var(--dash-radius) !important;
+}
+
+.panel-size main > .grid > .border,
+.panel-size main .grid > .border,
+.panel-size main [class*="grid-cols"] > .border {
+  border-radius: var(--dash-radius) !important;
+  overflow: hidden;
+}
+
+.panel-size [data-slot="select-trigger"],
+.panel-size button[role="combobox"],
+.panel-size [role="combobox"],
+.panel-size [data-radix-collection-item],
+.panel-size .badge,
+.panel-size [class*="badge"] {
+  border-radius: var(--dash-radius-sm) !important;
+}
+
+.panel-size img.rounded-full,
+.panel-size .rounded-full,
+.panel-size .size-10.rounded-full,
+.panel-size .size-8.rounded-full {
+  border-radius: 999px !important;
+}
+
+.panel-size kbd,
+.panel-size .kbd,
+.panel-size code:not(pre code) {
+  border-radius: var(--dash-radius-xs) !important;
+}
+
+.panel-size pre,
+.panel-size .monaco-editor,
+.panel-size .help-content {
+  border-radius: var(--dash-radius-sm) !important;
+  overflow: hidden;
+}
+
+.panel-size table {
+  border-radius: var(--dash-radius-sm);
+  overflow: hidden;
+}
+
+.panel-size table thead th:first-child {
+  border-top-left-radius: var(--dash-radius-sm);
+}
+
+.panel-size table thead th:last-child {
+  border-top-right-radius: var(--dash-radius-sm);
+}
+
+/* Slider tracks / progress bars */
+.panel-size [role="slider"],
+.panel-size input[type="range"] {
+  border-radius: 999px !important;
+}
+
+/* Dialogs / popovers */
+.panel-size ~ [role="dialog"],
+[role="dialog"],
+[data-radix-popper-content-wrapper] > * {
+  border-radius: var(--dash-radius) !important;
+}
+
+/* Quick menu skin alignment */
+.menu-size {
+  border-radius: var(--dash-radius) !important;
+  overflow: hidden !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Players list — whole name card is the hit target (not only the text)
+   -------------------------------------------------------------------------- */
+.panel-size main button.za-player-card,
+.panel-size main .za-player-card {
+  width: 100% !important;
+  min-height: 2.85rem !important;
+  display: flex !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+}
+
+.panel-size main button.za-player-card *,
+.panel-size main .za-player-card * {
+  pointer-events: none !important;
+}
+
+/* Fallback before JS tags cards: full-width list buttons in the players column */
+.panel-size main .overflow-y-auto > button,
+.panel-size main .overflow-auto > button,
+.panel-size main [class*="overflow-y"] > button,
+.panel-size main [class*="overflow-y"] > div > button {
+  width: 100% !important;
+  min-height: 2.75rem !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+}
+
+.panel-size main .overflow-y-auto > button > *,
+.panel-size main .overflow-auto > button > *,
+.panel-size main [class*="overflow-y"] > button > *,
+.panel-size main [class*="overflow-y"] > div > button > * {
+  pointer-events: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Sidebar full height — no empty hole under profile
+   -------------------------------------------------------------------------- */
+aside {
+  height: 100% !important;
+  align-self: stretch !important;
+}
+
+aside > div.grid.h-full {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  align-content: stretch !important;
+}
+
+aside .mb-2.flex.h-full.flex-grow.flex-col,
+aside .flex.h-full.flex-grow.flex-col {
+  flex-grow: 1 !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+
+aside > div.grid.h-full > .mb-2.mt-1,
+aside > div.grid.h-full > .za-settings-footer {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+aside .za-user-card {
+  margin-bottom: 0.4rem !important;
+}

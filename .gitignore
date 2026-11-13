@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.log
+*.zip
+*.bak
+*.bak-*
+logs/*.json
+!logs/.gitkeep
+.cache/
+Thumbs.db
