@@ -9,3 +9,6 @@ logs/*.json
 !logs/.gitkeep
 .cache/
 Thumbs.db
+
+# Claves reales de servicios externos (usa api.example.json como plantilla)
+config/api.json
